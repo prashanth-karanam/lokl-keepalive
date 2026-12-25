@@ -1,0 +1,12 @@
+﻿name: Keep LoKL Alive
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping LoKL health endpoint
+        run: curl -fsS --max-time 25 https://lokl-server.onrender.com/api/health
